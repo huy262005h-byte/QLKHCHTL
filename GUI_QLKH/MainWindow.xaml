@@ -1,0 +1,212 @@
+<Window x:Class="GUI_QLKH.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:vm="clr-namespace:GUI_QLKH.ViewModels"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        x:Name="AdminWin"
+        Title="Hệ thống Quản lý Khách hàng - QLKHCHTL" Height="900" Width="1400"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA"
+        FontFamily="Segoe UI, Roboto">
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#1A1C23" BorderThickness="0">
+            <DockPanel>
+                <!-- Logo Zone -->
+                <StackPanel DockPanel.Dock="Top" Margin="25,30,25,40">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <md:PackIcon Kind="RocketLaunch" Foreground="White" VerticalAlignment="Center" Width="32" Height="32"/>
+                        <TextBlock Grid.Column="1" Text="QLBH AI" FontWeight="Bold" FontSize="22" Foreground="White" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Help Menu -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="25,0,25,30">
+                    <Button Style="{StaticResource MaterialDesignFlatButton}" Foreground="Gray" HorizontalAlignment="Left" Padding="0">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="HelpCircleOutline" Width="20" Height="20"/>
+                            <TextBlock Text="Trợ giúp" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Navigation -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10,0">
+                        <TextBlock Text="QUẢN LÝ BÁN HÀNG" FontSize="11" FontWeight="Bold" Foreground="#4A4E69" Margin="15,20,0,10"/>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" IsChecked="True" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Trang chủ"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="ViewDashboardOutline" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Trang chủ" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Đơn bán hàng"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="CartOutline" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Đơn bán hàng" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Khách hàng"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="AccountGroupOutline" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Khách hàng" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Nhóm khách hàng"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="AccountMultipleOutline" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Nhóm khách hàng" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <TextBlock Text="HÀNG HÓA &amp; KHO" FontSize="11" FontWeight="Bold" Foreground="#4A4E69" Margin="15,25,0,10"/>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Hàng hóa"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="PackageVariantClosed" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Hàng hóa" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Danh mục hàng"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="FormatListBulleted" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Danh mục hàng" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Đơn nhập hàng"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="Import" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Đơn nhập hàng" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Tình trạng kho"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="Warehouse" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Tình trạng kho" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <TextBlock Text="BÁO CÁO &amp; THẺ" FontSize="11" FontWeight="Bold" Foreground="#4A4E69" Margin="15,25,0,10"/>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Khuyến mãi"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="TicketPercentOutline" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Khuyến mãi" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Dòng tiền"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="CashMultiple" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Dòng tiền" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Báo cáo &amp; Thống kê"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="ChartBar" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Báo cáo &amp; Thống kê" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Điểm tích lũy"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="StarOutline" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Điểm tích lũy" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <TextBlock Text="HỆ THỐNG" FontSize="11" FontWeight="Bold" Foreground="#4A4E69" Margin="15,25,0,10"/>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Nhân viên"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="AccountHardHat" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Nhân viên" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" 
+                                     Command="{Binding NavigateCommand}" CommandParameter="Cài đặt"
+                                     Height="45" md:ButtonAssist.CornerRadius="10" Margin="0,5,0,0" Foreground="LightGray">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="SettingsOutline" Width="20" Height="20" Margin="15,0,12,0"/>
+                                <TextBlock Text="Cài đặt" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                        
+                        <Border Height="1" Background="#2D303E" Margin="15,20"/>
+                        
+                        <Button Style="{StaticResource MaterialDesignFlatButton}" Command="{Binding LogoutCommand}" CommandParameter="{Binding ElementName=AdminWin}" Foreground="#F44336" Height="45" md:ButtonAssist.CornerRadius="10" HorizontalContentAlignment="Left">
+                            <StackPanel Orientation="Horizontal">
+                                <md:PackIcon Kind="Logout" Width="20" Height="20" Margin="10,0,12,0"/>
+                                <TextBlock Text="Đăng xuất" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Main Workspace -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Header -->
+            <Border Grid.Row="0" Background="White" BorderBrush="#F0F0F0" BorderThickness="0,0,0,1" Padding="30,0">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Hệ Thống Quản Lý Bán Hàng Thông Minh" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,10,0">
+                            <TextBlock Text="Xin chào, " VerticalAlignment="Center" Foreground="Gray"/>
+                            <TextBlock Text="admin" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Border Background="#2B438C" Width="36" Height="36" CornerRadius="18">
+                            <TextBlock Text="AD" Foreground="White" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content Area -->
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
+        </Grid>
+    </Grid>
+</Window>

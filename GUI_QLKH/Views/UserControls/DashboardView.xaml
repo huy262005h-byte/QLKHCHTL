@@ -1,0 +1,233 @@
+<UserControl x:Class="GUI_QLKH.Views.UserControls.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="1100">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="30">
+        <StackPanel>
+            <!-- Page Title & Primary Actions -->
+            <Grid Margin="0,0,0,30">
+                <StackPanel>
+                    <TextBlock Text="Tổng quan hệ thống" FontSize="28" FontWeight="Bold" Foreground="#262626"/>
+                    <TextBlock Text="Chào mừng trở lại, quản trị viên. Đây là tình hình kinh doanh hôm nay." Foreground="Gray" Margin="0,5,0,0"/>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Command="{Binding ExportReportCommand}" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="#E0E0E0" Foreground="#262626" md:ButtonAssist.CornerRadius="8" Margin="0,0,15,0" Padding="15,0">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="UploadOutline" Margin="0,0,8,0" Width="18" Height="18"/>
+                            <TextBlock Text="Xuất báo cáo" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding AddEmployeeCommand}" Style="{StaticResource MaterialDesignRaisedButton}" Background="{StaticResource PrimaryBlueBrush}" BorderThickness="0" md:ButtonAssist.CornerRadius="8" Padding="20,0">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="Plus" Margin="0,0,8,0" Width="18" Height="18"/>
+                            <TextBlock Text="Thêm nhân viên" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Status Cards Row -->
+            <UniformGrid Columns="4" Margin="0,0,0,30">
+                <!-- Total Customers -->
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,20,0" BorderBrush="#F0F0F0" BorderThickness="1">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Tổng Khách Hàng" Foreground="Gray" FontSize="13"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                                <TextBlock Text="{Binding TotalCustomers, StringFormat={}{0:N0}}" FontSize="28" FontWeight="Bold" Foreground="#262626"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10,0,0,5">
+                                    <md:PackIcon Kind="TrendingUp" Foreground="#52C41A" Width="14" Height="14" VerticalAlignment="Center"/>
+                                    <TextBlock Text="+5%" Foreground="#52C41A" FontSize="12" FontWeight="SemiBold" Margin="2,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Background="#E6F7FF" Width="42" Height="42" CornerRadius="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <md:PackIcon Kind="AccountGroup" Foreground="{StaticResource PrimaryBlueBrush}" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Today Revenue -->
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,20,0" BorderBrush="#F0F0F0" BorderThickness="1">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Doanh Thu Hôm Nay" Foreground="Gray" FontSize="13"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                                <TextBlock Text="{Binding TodayRevenue, StringFormat={}{0:N1} tr}" FontSize="28" FontWeight="Bold" Foreground="#262626"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10,0,0,5">
+                                    <md:PackIcon Kind="TrendingUp" Foreground="#52C41A" Width="14" Height="14" VerticalAlignment="Center"/>
+                                    <TextBlock Text="+12%" Foreground="#52C41A" FontSize="12" FontWeight="SemiBold" Margin="2,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Background="#E6F7FF" Width="42" Height="42" CornerRadius="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <md:PackIcon Kind="CashMultiple" Foreground="{StaticResource PrimaryBlueBrush}" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Low Stock -->
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,20,0" BorderBrush="#F0F0F0" BorderThickness="1">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Cảnh Báo Tồn Kho" Foreground="Gray" FontSize="13"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                                <TextBlock Text="{Binding LowStockAlerts}" FontSize="28" FontWeight="Bold" Foreground="#262626"/>
+                                <Border Background="#FFF1F0" CornerRadius="4" Padding="6,2" Margin="10,0,0,5" VerticalAlignment="Bottom">
+                                    <TextBlock Text="! Cần nhập" Foreground="#F5222D" FontSize="11" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Background="#FFF7E6" Width="42" Height="42" CornerRadius="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <md:PackIcon Kind="PackageVariant" Foreground="#FA8C16" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Online Staff -->
+                <Border Background="White" CornerRadius="12" Padding="20" BorderBrush="#F0F0F0" BorderThickness="1">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Nhân Viên Online" Foreground="Gray" FontSize="13"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                                <TextBlock Text="{Binding OnlineEmployees}" FontSize="28" FontWeight="Bold" Foreground="#262626"/>
+                                <TextBlock Text="/ 8 tổng số" Foreground="Gray" FontSize="13" VerticalAlignment="Bottom" Margin="8,0,0,6"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Background="#F9F0FF" Width="42" Height="42" CornerRadius="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <md:PackIcon Kind="AccountTieOutline" Foreground="#722ED1" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+
+            <!-- Main Dashboard Section -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.3*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Revenue Chart Card -->
+                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="30" Margin="0,0,25,0" BorderBrush="#F0F0F0" BorderThickness="1">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="0,0,0,30">
+                            <StackPanel>
+                                <TextBlock Text="Biểu đồ doanh thu tuần" FontWeight="Bold" FontSize="18" Foreground="#262626"/>
+                                <TextBlock Text="Cập nhật 5 phút trước" Foreground="Gray" FontSize="12" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <Border Background="#F5F5F5" CornerRadius="15" Padding="15,4" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <TextBlock Text="Tuần này" FontSize="12" Foreground="#595959"/>
+                            </Border>
+                        </Grid>
+                        
+                        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,30">
+                            <TextBlock Text="105.000.000₫" FontSize="36" FontWeight="Bold" Foreground="#262626"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <md:PackIcon Kind="TrendingUp" Foreground="#52C41A" Width="20" Height="20" VerticalAlignment="Center"/>
+                                <TextBlock Text="+8.5%" Foreground="#52C41A" FontWeight="Bold" FontSize="15" Margin="5,0,0,0"/>
+                                <TextBlock Text=" so với tuần trước" Foreground="Gray" FontSize="14" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Visual Chart Placeholder -->
+                        <Border Height="350" Background="Transparent" VerticalAlignment="Bottom">
+                            <Canvas>
+                                <!-- Mock blue line chart shape -->
+                                <Polyline Points="0,300 100,280 200,320 300,310 400,290 500,315 600,260 700,290" Stroke="{StaticResource PrimaryBlueBrush}" StrokeThickness="4"/>
+                                <!-- Chart markers -->
+                                <Ellipse Canvas.Left="195" Canvas.Top="315" Width="10" Height="10" Fill="White" Stroke="{StaticResource PrimaryBlueBrush}" StrokeThickness="2"/>
+                                <Ellipse Canvas.Left="595" Canvas.Top="255" Width="10" Height="10" Fill="White" Stroke="{StaticResource PrimaryBlueBrush}" StrokeThickness="2"/>
+                                
+                                <!-- X Axis Labels -->
+                                <TextBlock Canvas.Left="0" Canvas.Top="330" Text="T2" Foreground="Gray" FontSize="12"/>
+                                <TextBlock Canvas.Left="100" Canvas.Top="330" Text="T3" Foreground="Gray" FontSize="12"/>
+                                <TextBlock Canvas.Left="200" Canvas.Top="330" Text="T4" Foreground="Gray" FontSize="12"/>
+                                <TextBlock Canvas.Left="300" Canvas.Top="330" Text="T5" Foreground="Gray" FontSize="12"/>
+                                <TextBlock Canvas.Left="400" Canvas.Top="330" Text="T6" Foreground="Gray" FontSize="12"/>
+                                <TextBlock Canvas.Left="500" Canvas.Top="330" Text="T7" Foreground="Gray" FontSize="12"/>
+                                <TextBlock Canvas.Left="600" Canvas.Top="330" Text="CN" Foreground="Gray" FontSize="12"/>
+                            </Canvas>
+                        </Border>
+                    </DockPanel>
+                </Border>
+
+                <!-- Recent Transactions Card -->
+                <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="25" BorderBrush="#F0F0F0" BorderThickness="1">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="0,0,0,30">
+                            <TextBlock Text="Giao dịch gần nhất" FontWeight="Bold" FontSize="18" Foreground="#262626"/>
+                            <TextBlock Text="Xem tất cả" Foreground="{StaticResource PrimaryBlueBrush}" HorizontalAlignment="Right" FontSize="14" Cursor="Hand" VerticalAlignment="Center">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="Đơn bán hàng"/>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding RecentOrders}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,25">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <Border Background="#E6F7FF" Width="42" Height="42" CornerRadius="21">
+                                            <md:PackIcon Kind="CartOutline" Foreground="{StaticResource PrimaryBlueBrush}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        
+                                        <StackPanel Grid.Column="1" Margin="15,0">
+                                            <TextBlock Text="{Binding Id, StringFormat=Đơn hàng #{0}}" FontWeight="Bold" Foreground="#262626"/>
+                                            <TextBlock Text="{Binding OrderDate, StringFormat=dd/MM/yyyy HH:mm}" Foreground="Gray" FontSize="12" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        
+                                        <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding FinalAmount, StringFormat={}{0:N0}₫}" FontWeight="Bold" Foreground="#262626" HorizontalAlignment="Right"/>
+                                            <TextBlock Text="2 phút trước" Foreground="Gray" FontSize="11" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </Border>
+            </Grid>
+            
+            <!-- Quick Actions Row -->
+            <UniformGrid Columns="4" Margin="0,35,0,0" Height="70">
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}" Command="{Binding AddProductCommand}" BorderBrush="#D9D9D9" BorderThickness="1" Foreground="#434343" md:ButtonAssist.CornerRadius="12" Margin="0,0,20,0">
+                    <StackPanel Orientation="Horizontal">
+                        <md:PackIcon Kind="PackageVariantPlus" Margin="0,0,12,0" Width="22" Height="22"/>
+                        <TextBlock Text="Thêm sản phẩm" FontWeight="SemiBold" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}" Command="{Binding AddCustomerCommand}" BorderBrush="#D9D9D9" BorderThickness="1" Foreground="#434343" md:ButtonAssist.CornerRadius="12" Margin="0,0,20,0">
+                    <StackPanel Orientation="Horizontal">
+                        <md:PackIcon Kind="AccountPlusOutline" Margin="0,0,12,0" Width="22" Height="22"/>
+                        <TextBlock Text="Thêm khách hàng" FontWeight="SemiBold" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}" Command="{Binding OpenPOSCommand}" BorderBrush="#D9D9D9" BorderThickness="1" Foreground="#434343" md:ButtonAssist.CornerRadius="12" Margin="0,0,20,0">
+                    <StackPanel Orientation="Horizontal">
+                        <md:PackIcon Kind="CartOutline" Margin="0,0,12,0" Width="22" Height="22"/>
+                        <TextBlock Text="Vào Quầy POS" FontWeight="SemiBold" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="#D9D9D9" BorderThickness="1" Foreground="#434343" md:ButtonAssist.CornerRadius="12">
+                    <StackPanel Orientation="Horizontal">
+                        <md:PackIcon Kind="DatabaseSyncOutline" Margin="0,0,12,0" Width="22" Height="22"/>
+                        <TextBlock Text="Sao lưu dữ liệu" FontWeight="SemiBold" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,113 @@
+<UserControl x:Class="GUI_QLKH.Views.UserControls.SalesOrderListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:vm="clr-namespace:GUI_QLKH.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="1100" Background="#F5F7FA">
+    
+    <UserControl.DataContext>
+        <vm:SalesOrderViewModel/>
+    </UserControl.DataContext>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="30">
+        <StackPanel>
+            <!-- Header Section -->
+            <Grid Margin="0,0,0,30">
+                <StackPanel>
+                    <TextBlock Text="Toàn bộ Giao dịch" FontSize="20" FontWeight="Bold" Foreground="#1890FF"/>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Command="{Binding PrintReportCommand}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" 
+                            BorderBrush="#1890FF" Foreground="#1890FF"
+                            md:ButtonAssist.CornerRadius="4" Height="32" Padding="10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="In báo cáo" FontSize="13" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- DataGrid Section -->
+            <Border Background="White" CornerRadius="8" BorderBrush="#F0F0F0" BorderThickness="1" Padding="0">
+                <DataGrid ItemsSource="{Binding Orders}" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False" 
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#F0F0F0"
+                          BorderThickness="0"
+                          Background="White"
+                          RowHeight="50"
+                          FontSize="14">
+                    
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="White"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="FontSize" Value="14"/>
+                            <Setter Property="Foreground" Value="#262626"/>
+                            <Setter Property="Padding" Value="15,15,15,15"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="BorderBrush" Value="#F0F0F0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                        </Style>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Padding" Value="15,0"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                            <ContentPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="BorderBrush" Value="#F5F5F5"/>
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.Columns>
+                        <!-- Mã Đơn -->
+                        <DataGridTemplateColumn Header="Mã Đơn" Width="1.5*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Id, StringFormat=#ORD-{0}}" FontWeight="Bold" VerticalAlignment="Center" Foreground="#262626"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Ngày Giao Dịch -->
+                        <DataGridTextColumn Header="Ngày Giao Dịch" Binding="{Binding OrderDate, StringFormat=dd/MM/yyyy HH:mm}" Width="2*" ElementStyle="{StaticResource MaterialDesignDataGridTextColumnStyle}"/>
+
+                        <!-- Tổng Tiền -->
+                        <DataGridTemplateColumn Header="Tổng Tiền" Width="2*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding FinalAmount, StringFormat={}{0:N0} đ}" FontWeight="Bold" Foreground="#009432" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Nhân Viên ID -->
+                        <DataGridTextColumn Header="Nhân Viên ID" Binding="{Binding EmployeeId}" Width="1.5*" ElementStyle="{StaticResource MaterialDesignDataGridTextColumnStyle}"/>
+
+                        <!-- Khách Hàng ID -->
+                        <DataGridTextColumn Header="Khách Hàng ID" Binding="{Binding CustomerId}" Width="1.5*" ElementStyle="{StaticResource MaterialDesignDataGridTextColumnStyle}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

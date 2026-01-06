@@ -1,0 +1,47 @@
+<Window x:Class="GUI_QLKH.Views.ScanBarcodeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Quét mã QR / Barcode" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Closing="Window_Closing">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top: Camera Selection -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <ComboBox x:Name="cboCameras" md:HintAssist.Hint="Chọn Camera" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,0,0,10" SelectionChanged="CboCameras_SelectionChanged"/>
+            <Button x:Name="btnToggleCamera" Content="Bật Camera" Click="BtnToggleCamera_Click" Style="{StaticResource MaterialDesignOutlinedButton}" HorizontalAlignment="Left" />
+        </StackPanel>
+
+        <!-- Middle: Camera Feed -->
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Background="Black" CornerRadius="4" Margin="0,10">
+            <Image x:Name="imgVideo" Stretch="Uniform"/>
+        </Border>
+
+        <!-- Bottom: Manual Entry & Actions -->
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="Hoặc nhập mã tay:" FontSize="14" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBox x:Name="txtBarcode" Grid.Column="0" md:HintAssist.Hint="Mã vạch" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,10,0" KeyDown="TxtBarcode_KeyDown"/>
+                
+                <Button Grid.Column="1" Content="Xác nhận" Click="BtnConfirm_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="{StaticResource PrimaryBlueBrush}" Margin="0,0,10,0"/>
+
+                <Button Grid.Column="2" Content="Hủy" IsCancel="True" Style="{StaticResource MaterialDesignOutlinedButton}"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Window>

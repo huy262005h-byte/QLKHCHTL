@@ -1,0 +1,33 @@
+<Window x:Class="GUI_QLKH.Views.AddCustomerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Quản lý khách hàng" Height="450" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock x:Name="lblTitle" Text="Thêm khách hàng" FontSize="20" FontWeight="Bold" Margin="0,0,0,20" Foreground="{StaticResource PrimaryBlueBrush}"/>
+            
+            <TextBox x:Name="txtFullname" md:HintAssist.Hint="Họ và tên" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15"/>
+            <TextBox x:Name="txtPhone" md:HintAssist.Hint="Số điện thoại" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15"/>
+            <TextBox x:Name="txtEmail" md:HintAssist.Hint="Email (Tùy chọn)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15"/>
+            
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                <TextBox x:Name="txtPoints" md:HintAssist.Hint="Điểm tích lũy" Width="100" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,20,0"/>
+                <ComboBox x:Name="cboLevel" md:HintAssist.Hint="Hạng thành viên" Width="150" Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                    <ComboBoxItem Content="Mới"/>
+                    <ComboBoxItem Content="Thân thiết"/>
+                    <ComboBoxItem Content="VIP"/>
+                </ComboBox>
+            </StackPanel>
+            
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,0,0">
+                <Button Content="Hủy bỏ" IsCancel="True" Style="{StaticResource MaterialDesignFlatButton}" Margin="0,0,10,0"/>
+                <Button Content="Lưu lại" IsDefault="True" Click="BtnSave_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="{StaticResource PrimaryBlueBrush}" BorderThickness="0"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

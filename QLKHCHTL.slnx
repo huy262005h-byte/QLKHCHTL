@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BLL/BLL.csproj" Id="B2E4A7D1-8F3C-4D5A-AE6B-2C9B3D4E5F6A" />
+  <Project Path="DAL/DAL.csproj" Id="A3D866F5-62D5-4F8E-8A5E-1A5F123C4B5E" />
+  <Project Path="GUI_QLKH/GUI_QLKH.csproj" Id="90ea2bea-8ef2-43db-9800-722c28ed378f" />
+</Solution>

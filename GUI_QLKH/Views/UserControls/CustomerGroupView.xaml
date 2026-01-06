@@ -1,0 +1,61 @@
+<UserControl x:Class="GUI_QLKH.Views.UserControls.CustomerGroupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             xmlns:vm="clr-namespace:GUI_QLKH.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800" Background="#F5F7FA">
+    
+    <UserControl.DataContext>
+        <vm:CustomerGroupViewModel/>
+    </UserControl.DataContext>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,20">
+            <TextBlock Text="Phân nhóm khách hàng" FontSize="24" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center"/>
+            <Button Command="{Binding RefreshCommand}" 
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    HorizontalAlignment="Right"
+                    Content="Làm mới"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Stats Table -->
+            <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Chi tiết phân loại" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                    <DataGrid ItemsSource="{Binding MembershipStats}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Hạng thành viên" Binding="{Binding LevelName}" Width="*"/>
+                            <DataGridTextColumn Header="Số lượng khách" Binding="{Binding Count}" Width="*"/>
+                            <DataGridTextColumn Header="Tổng điểm tích lũy" Binding="{Binding TotalPoints, StringFormat=N0}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Chart -->
+            <Border Grid.Column="2" Background="White" CornerRadius="8" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Biểu đồ tỷ lệ" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                    <lvc:PieChart Series="{Binding ChartSeries}" LegendLocation="Bottom" Height="300"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

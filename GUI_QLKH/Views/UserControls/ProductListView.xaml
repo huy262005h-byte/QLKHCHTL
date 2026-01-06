@@ -1,0 +1,125 @@
+<UserControl x:Class="GUI_QLKH.Views.UserControls.ProductListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:vm="clr-namespace:GUI_QLKH.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="1100" Background="#F5F7FA">
+    
+    <UserControl.DataContext>
+        <vm:ProductViewModel/>
+    </UserControl.DataContext>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header & Toolbar -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBox Width="300" md:HintAssist.Hint="Tìm kiếm sản phẩm (Tên, Mã vạch)" 
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,20,0"/>
+            </StackPanel>
+            
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Command="{Binding ScanAddCommand}" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="{StaticResource PrimaryBlueBrush}" Foreground="{StaticResource PrimaryBlueBrush}" md:ButtonAssist.CornerRadius="8" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <md:PackIcon Kind="BarcodeScan" Width="18" Height="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Quét mã"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding AddCommand}" Style="{StaticResource MaterialDesignRaisedButton}" Background="{StaticResource PrimaryBlueBrush}" BorderThickness="0" md:ButtonAssist.CornerRadius="8">
+                    <StackPanel Orientation="Horizontal">
+                        <md:PackIcon Kind="Plus" Width="18" Height="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Thêm sản phẩm"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- List -->
+        <Border Grid.Row="1" Background="White" CornerRadius="12" BorderBrush="#F0F0F0" BorderThickness="1" Padding="0" ClipToBounds="True">
+            <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" 
+                      AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#F0F0F0" BorderThickness="0" Background="White"
+                      RowHeight="60" FontSize="14">
+                
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Foreground" Value="#262626"/>
+                        <Setter Property="Padding" Value="15,15,15,15"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#F0F0F0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="15,0"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                        <ContentPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </DataGrid.Resources>
+
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Hình ảnh" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Background="#F5F5F5" Width="40" Height="40" CornerRadius="4">
+                                    <md:PackIcon Kind="ImageOutline" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
+                    <DataGridTextColumn Header="Mã vạch" Binding="{Binding Barcode}" Width="120"/>
+                    <DataGridTextColumn Header="Tên sản phẩm" Binding="{Binding Name}" Width="*">
+                         <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Danh mục" Binding="{Binding Category.Name}" Width="150"/>
+                    <DataGridTextColumn Header="Giá bán" Binding="{Binding Price, StringFormat={}{0:N0} đ}" Width="120" FontWeight="Bold"/>
+                    <DataGridTextColumn Header="Tồn kho" Binding="{Binding StockQuantity}" Width="100"/>
+                    
+                    <DataGridTemplateColumn Header="Thao tác" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" 
+                                            Style="{StaticResource MaterialDesignIconForegroundButton}" ToolTip="Chỉnh sửa">
+                                        <md:PackIcon Kind="PencilOutline" Foreground="{StaticResource PrimaryBlueBrush}"/>
+                                    </Button>
+                                    <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" 
+                                            Style="{StaticResource MaterialDesignIconForegroundButton}" ToolTip="Xóa" Margin="10,0,0,0">
+                                        <md:PackIcon Kind="TrashCanOutline" Foreground="#FF4D4F"/>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

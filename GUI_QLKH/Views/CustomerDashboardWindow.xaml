@@ -1,0 +1,181 @@
+<Window x:Class="GUI_QLKH.Views.CustomerDashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:vm="clr-namespace:GUI_QLKH.ViewModels"
+        xmlns:uc="clr-namespace:GUI_QLKH.Views.UserControls"
+        x:Name="CustomerWin"
+        Title="Dashboard Khách hàng" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA"
+        FontFamily="Segoe UI, Roboto">
+    <Window.Resources>
+        <Style x:Key="MenuButtonStyle" TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="Foreground" Value="#DDFFFFFF"/> <!-- Inactive Text: White with transparency -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border" Background="Transparent" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="White"/>
+                                <Setter Property="Foreground" Value="#2196F3"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1976D2"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="border" Property="Background" Value="#F0F7FF"/>
+                                <Setter Property="Foreground" Value="#2196F3"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Window.DataContext>
+        <vm:CustomerViewModel/>
+    </Window.DataContext>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar (Blue Theme) -->
+        <Border Grid.Column="0" Background="#2196F3">
+            <StackPanel Margin="0">
+                <!-- Profile Summary (White Text) -->
+                <Grid Margin="20,30,20,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Avatar Display Logic -->
+                    <Grid Width="50" Height="50">
+                        <Ellipse Fill="White" Visibility="{Binding HasAvatar, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                        <TextBlock Text="{Binding DisplayInitial}" 
+                                   VerticalAlignment="Center" HorizontalAlignment="Center" 
+                                   FontSize="20" FontWeight="Bold" Foreground="#2196F3"
+                                   Visibility="{Binding HasAvatar, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                        
+                        <Ellipse Visibility="{Binding HasAvatar, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="{Binding AvatarSource}" Stretch="UniformToFill"/>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Margin="15,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentUser.FullName}" FontWeight="Bold" FontSize="16" Foreground="White"/>
+                        <TextBlock Text="{Binding MembershipLevel}" FontSize="13" Foreground="#E3F2FD" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding Points, StringFormat='{}Điểm: {0}'}" FontSize="12" Foreground="#BBDEFB"/>
+                    </StackPanel>
+                </Grid>
+
+                <Separator Background="#BBDEFB" Margin="20,0,20,10" Opacity="0.5"/>
+
+                <!-- Navigation Menu -->
+                <StackPanel Margin="10,0">
+                    <RadioButton Style="{StaticResource MenuButtonStyle}" 
+                                 Command="{Binding NavigateCommand}" CommandParameter="Trang chủ"
+                                 IsChecked="True">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="HomeVariant" Width="20" Height="20"/>
+                            <TextBlock Text="Trang chủ" Margin="15,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource MenuButtonStyle}" 
+                                 Command="{Binding NavigateCommand}" CommandParameter="Mua hàng">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="Shopping" Width="20" Height="20"/>
+                            <TextBlock Text="Đặt hàng" Margin="15,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource MenuButtonStyle}" 
+                                 Command="{Binding NavigateCommand}" CommandParameter="Đơn hàng">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="ClipboardList" Width="20" Height="20"/>
+                            <TextBlock Text="Lịch sử đơn hàng" Margin="15,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    
+                    <RadioButton Style="{StaticResource MenuButtonStyle}" 
+                                 Command="{Binding NavigateCommand}" CommandParameter="Ưu đãi">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="TicketPercent" Width="20" Height="20"/>
+                            <TextBlock Text="Kho ưu đãi" Margin="15,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource MenuButtonStyle}" 
+                                 Command="{Binding NavigateCommand}" CommandParameter="Tài khoản">
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="AccountCircle" Width="20" Height="20"/>
+                            <TextBlock Text="Thông tin tài khoản" Margin="15,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <RadioButton Style="{StaticResource MenuButtonStyle}" 
+                             Command="{Binding LogoutCommand}" CommandParameter="{Binding ElementName=CustomerWin}"
+                             Margin="20,50,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <md:PackIcon Kind="Logout" Width="20" Height="20"/>
+                        <TextBlock Text="Đăng xuất" Margin="15,0,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentView}" Margin="20"/>
+
+        <!-- AI Chatbot Overlay -->
+        <Grid Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="30" Panel.ZIndex="1000">
+            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Right">
+                <!-- Chat Window -->
+                <uc:AIChatView Width="350" Height="500" Margin="0,0,0,20"
+                               DataContext="{Binding ChatVM}"
+                               Visibility="{Binding DataContext.IsChatOpen, ElementName=CustomerWin, Converter={StaticResource BooleanToVisibilityConverter}}">
+                     <uc:AIChatView.Effect>
+                         <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.2" Color="Black"/>
+                     </uc:AIChatView.Effect>
+                </uc:AIChatView>
+
+                <!-- Toggle Button -->
+                <Button Style="{StaticResource MaterialDesignFloatingActionButton}"
+                        Width="60" Height="60"
+                        Background="#2196F3" BorderBrush="#2196F3"
+                        Command="{Binding ToggleChatCommand}"
+                        HorizontalAlignment="Right"
+                        ToolTip="Trợ lý AI">
+                    <Grid>
+                        <md:PackIcon Kind="RobotHappy" Width="30" Height="30" Foreground="White"
+                                     Visibility="{Binding IsChatOpen, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                        <md:PackIcon Kind="Close" Width="30" Height="30" Foreground="White"
+                                     Visibility="{Binding IsChatOpen, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    </Grid>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

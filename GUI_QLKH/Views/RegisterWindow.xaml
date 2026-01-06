@@ -1,0 +1,30 @@
+<Window x:Class="GUI_QLKH.Views.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Đăng ký tài khoản" Height="600" Width="450"
+        WindowStartupLocation="CenterScreen" WindowStyle="ToolWindow">
+    <Border Padding="30">
+        <StackPanel>
+            <TextBlock Text="Đăng ký tài khoản" FontSize="24" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+            
+            <TextBlock Text="Họ và tên" Margin="0,10,0,5"/>
+            <TextBox x:Name="txtFullName" md:HintAssist.Hint="Nhập họ và tên" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+
+            <TextBlock Text="Số điện thoại" Margin="0,10,0,5"/>
+            <TextBox x:Name="txtPhone" md:HintAssist.Hint="Nhập số điện thoại" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+
+            <TextBlock Text="Email (không bắt buộc)" Margin="0,10,0,5"/>
+            <TextBox x:Name="txtEmail" md:HintAssist.Hint="Nhập địa chỉ email" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+            
+            <TextBlock Text="Tên đăng nhập (tùy chọn)" Margin="0,10,0,5"/>
+            <TextBox x:Name="txtUser" md:HintAssist.Hint="Có thể dùng để đăng nhập thay SĐT" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+            
+            <TextBlock Text="Mật khẩu" Margin="0,10,0,5"/>
+            <PasswordBox x:Name="pwdPass" md:HintAssist.Hint="Nhập mật khẩu" Style="{StaticResource MaterialDesignOutlinedPasswordBox}"/>
+
+            <Button Content="ĐĂNG KÝ" Margin="0,20,0,0" Height="45" md:ButtonAssist.CornerRadius="8" Click="BtnRegister_Click"/>
+            <Button Content="HỦY" Style="{StaticResource MaterialDesignFlatButton}" Margin="0,5,0,0" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Border>
+</Window>

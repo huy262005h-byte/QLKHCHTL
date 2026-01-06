@@ -14,8 +14,8 @@ namespace BLL.Services
     {
         // IMPORTANT: Replace these with your actual credentials from Google Cloud Console
         // https://console.cloud.google.com/apis/credentials
-        private const string ClientId = "423147625154-3nfeb4hgbjirdm6qc79h97ko3nd77722.apps.googleusercontent.com";
-        private const string ClientSecret = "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";
+        private const string ClientId = "YOUR_CLIENT_ID_HERE";
+        private const string ClientSecret = "YOUR_CLIENT_SECRET_HERE";
         private const string RedirectUri = "http://localhost:5000/";
         private const string AuthUrl = "https://accounts.google.com/o/oauth2/v2/auth";
         private const string TokenUrl = "https://oauth2.googleapis.com/token";

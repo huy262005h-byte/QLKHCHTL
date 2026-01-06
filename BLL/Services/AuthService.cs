@@ -107,16 +107,36 @@ namespace BLL.Services
                 try { _context.Database.ExecuteSqlCommand(cmd); } catch { }
             }
 
-            // Migrations checks
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Orders ADD COLUMN Status TEXT DEFAULT 'Completed'"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Customers ADD COLUMN Username TEXT"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Customers ADD COLUMN PasswordHash TEXT"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Customers ADD COLUMN Email TEXT"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Customers ADD COLUMN Email TEXT"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Promotions ADD COLUMN Quantity INTEGER DEFAULT 100"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Orders ADD COLUMN PointsUsed INTEGER DEFAULT 0"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Orders ADD COLUMN PointsUsed INTEGER DEFAULT 0"); } catch { }
-            try { _context.Database.ExecuteSqlCommand("ALTER TABLE Customers ADD COLUMN AvatarPath TEXT"); } catch { }
+            // Migrations checks - Safer approach using Pragma
+            AddColumnIfNotExists("Orders", "Status", "TEXT DEFAULT 'Completed'");
+            AddColumnIfNotExists("Customers", "Username", "TEXT");
+            AddColumnIfNotExists("Customers", "PasswordHash", "TEXT");
+            AddColumnIfNotExists("Customers", "Email", "TEXT");
+            AddColumnIfNotExists("Promotions", "Quantity", "INTEGER DEFAULT 100");
+            AddColumnIfNotExists("Orders", "PointsUsed", "INTEGER DEFAULT 0");
+            AddColumnIfNotExists("Customers", "AvatarPath", "TEXT");
+        }
+
+        public class TableInfo
+        {
+            public string name { get; set; }
+        }
+
+        private void AddColumnIfNotExists(string tableName, string columnName, string columnDef)
+        {
+            try
+            {
+                var columns = _context.Database.SqlQuery<TableInfo>($"PRAGMA table_info({tableName})").ToList();
+                // Ensure columns were retrieved. If 0, table might not exist or verify failed.
+                if (columns.Any() && !columns.Any(c => c.name.Equals(columnName, StringComparison.OrdinalIgnoreCase)))
+                {
+                    _context.Database.ExecuteSqlCommand($"ALTER TABLE {tableName} ADD COLUMN {columnName} {columnDef}");
+                }
+            }
+            catch 
+            {
+                // Ignore errors to prevent crash
+            }
         }
 
         public object Login(string identity, string password, string role)
